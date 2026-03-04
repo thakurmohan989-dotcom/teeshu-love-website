@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>For My Love Teeshu ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* 3D Hearts */
+
+.heart{
+position:fixed;
+font-size:25px;
+animation:float 8s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) rotate(0deg)}
+100%{transform:translateY(-10vh) rotate(360deg)}
+}
+
+/* Slideshow */
+
+.slideshow img{
+width:300px;
+border-radius:20px;
+margin:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* Typing letter */
+
+#letter{
+width:70%;
+margin:auto;
+font-size:24px;
+line-height:35px;
+border-right:3px solid white;
+white-space:nowrap;
+overflow:hidden;
+}
+
+/* Proposal */
+
+.ring{
+font-size:80px;
+animation:spin 3s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0)}
+to{transform:rotate(360deg)}
+}
+
+button{
+padding:15px 40px;
+font-size:20px;
+background:#ff4081;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#surprise{
+display:none;
+font-size:25px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<h1 style="font-size:60px">Happy Birthday Teeshu ❤️</h1>
+
+<!-- Photo Slideshow -->
+
+<div class="slideshow">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+<img src="photo6.jpg">
+<img src="photo7.jpg">
+<img src="photo8.jpg">
+<img src="photo9.jpg">
+
+</div>
+
+<h2>💌 A Letter For You</h2>
+
+<div id="letter"></div>
+
+<br><br>
+
+<button onclick="showSurprise()">Tap For A Surprise 🎁</button>
+
+<div id="surprise">
+
+<div class="ring">💍</div>
+
+<h2 id="proposal"></h2>
+
+</div>
+
+<script>
+
+/* Floating hearts */
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},8000);
+
+},300);
+
+
+/* Typing Love Letter */
+
+let text = "Teeshu... From the moment you came into my life, everything changed. Your smile brings peace to my heart and your love makes my world brighter every day. You are my happiness, my best friend, and the most beautiful part of my life.";
+
+let i=0;
+
+function typeWriter(){
+
+if(i<text.length){
+
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+
+}
+
+}
+
+typeWriter();
+
+
+/* Surprise Proposal */
+
+function showSurprise(){
+
+document.getElementById("surprise").style.display="block";
+
+document.getElementById("proposal").innerHTML =
+
+"Can we start a new journey together with all the love, care and most important respect.<br><br>Will you be my wife forever?<br><br>I love you so infinity ♾️ Chu Chu 🐥👑✨";
+
+fireworks();
+
+}
+
+
+/* Fireworks */
+
+function fireworks(){
+
+for(let i=0;i<50;i++){
+
+let spark=document.createElement("div");
+
+spark.style.position="fixed";
+spark.style.left=Math.random()*100+"vw";
+spark.style.top=Math.random()*100+"vh";
+spark.style.fontSize="30px";
+spark.innerHTML="✨";
+
+document.body.appendChild(spark);
+
+setTimeout(()=>{spark.remove()},1000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
